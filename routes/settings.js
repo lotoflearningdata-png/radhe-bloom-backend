@@ -28,6 +28,9 @@ router.put('/', protect, async (req, res) => {
   try {
     if (req.user.role !== 'admin') return res.status(403).json({ message: 'Admin only' })
     const settings = await getSingleton()
+    if (req.body.diwaliHeroImage !== undefined) {
+      settings.diwaliHeroImage = req.body.diwaliHeroImage
+    }
     if (req.body.navDurgaHeroImage !== undefined) {
       settings.navDurgaHeroImage = req.body.navDurgaHeroImage
     }
